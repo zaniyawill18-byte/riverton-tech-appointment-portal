@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Reschedule appointment | Riverton Tech{% endblock %}
+
+{% block content %}
+<!-- I reuse the same time slot style here so rescheduling feels familiar. -->
+<section class="narrow-layout">
+  <a class="back-link" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  <div class="card">
+    <p class="eyebrow">Update your schedule</p>
+    <h1>Reschedule appointment</h1>
+    <p class="current-time">Current time: <strong>{{ appointment.slot.start_time.strftime("%A, %B %d at %I:%M %p") }}</strong></p>
+
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="slot-list">
+        <legend>Choose a new time</legend>
+        {% for slot in slots %}
+          <label class="slot-option">
+            <input type="radio" name="slot_id" value="{{ slot.id }}"
+                   {% if slot.id == appointment.slot_id %}checked{% endif %}>
+            <span>
+              <strong>{{ slot.start_time.strftime("%A, %B %d") }}</strong>
+              <small>{{ slot.start_time.strftime("%I:%M %p") }}</small>
+            </span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button class="button button-primary" type="submit">Save new time</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

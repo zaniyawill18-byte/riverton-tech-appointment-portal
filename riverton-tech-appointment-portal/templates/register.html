@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Create account | Riverton Tech{% endblock %}
+
+{% block content %}
+<!-- This form sends the new account information to the register route. -->
+<section class="auth-layout">
+  <div class="auth-introduction">
+    <p class="eyebrow">Get started</p>
+    <h1>Make student support easier to schedule.</h1>
+    <p>Create an account to reserve and manage advising appointments.</p>
+  </div>
+
+  <div class="card auth-card">
+    <h2>Create an account</h2>
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" autocomplete="name" required
+             value="{{ request.form.get('full_name', '') }}">
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required
+             value="{{ request.form.get('email', '') }}">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password"
+             minlength="8" aria-describedby="password-help" required>
+      <p id="password-help" class="field-help">Use at least eight characters.</p>
+
+      <button class="button button-primary button-full" type="submit">Create account</button>
+    </form>
+    <p class="form-note">Already registered? <a href="{{ url_for('login') }}">Sign in</a>.</p>
+  </div>
+</section>
+{% endblock %}

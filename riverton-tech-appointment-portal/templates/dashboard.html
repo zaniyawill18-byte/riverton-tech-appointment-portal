@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Riverton Tech{% endblock %}
+
+{% block content %}
+<!-- The first section welcomes the student and summarizes their schedule. -->
+<section class="hero">
+  <div>
+    <p class="eyebrow">Student Services Portal</p>
+    <h1>Welcome, {{ user.full_name.split()[0] }}</h1>
+    <p>Book an academic advising session or update an existing appointment.</p>
+  </div>
+  <div class="stat-card">
+    <strong>{{ appointments|length }}</strong>
+    <span>upcoming appointment{% if appointments|length != 1 %}s{% endif %}</span>
+  </div>
+</section>
+
+<section class="content-grid">
+  <!-- The left card lists times that have not been booked yet. -->
+  <div class="card booking-card">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Available times</p>
+        <h2>Book an advising session</h2>
+      </div>
+    </div>
+
+    {% if slots %}
+      <form method="post" action="{{ url_for('book_appointment') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <fieldset class="slot-list">
+          <legend class="sr-only">Choose an appointment time</legend>
+          {% for slot in slots %}
+            <label class="slot-option">
+              <input type="radio" name="slot_id" value="{{ slot.id }}" {% if loop.first %}checked{% endif %}>
+              <span>
+                <strong>{{ slot.start_time.strftime("%A, %B %d") }}</strong>
+                <small>{{ slot.start_time.strftime("%I:%M %p") }}</small>
+              </span>
+              <span class="status status-available">Available</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        <button class="button button-primary" type="submit">Confirm appointment</button>
+      </form>
+    {% else %}
+      <div class="empty-state">
+        <h3>No times are currently available</h3>
+        <p>Please check again later for newly released appointments.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- The right card lists the appointments that belong to this student. -->
+  <aside class="card appointments-card">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Your schedule</p>
+        <h2>Appointments</h2>
+      </div>
+    </div>
+
+    {% if appointments %}
+      <div class="appointment-list">
+        {% for appointment in appointments %}
+          <article class="appointment-item">
+            <span class="status">Academic advising</span>
+            <h3>{{ appointment.slot.start_time.strftime("%A, %B %d") }}</h3>
+            <p>{{ appointment.slot.start_time.strftime("%I:%M %p") }}</p>
+            <div class="appointment-actions">
+              <a class="button button-secondary" href="{{ url_for('edit_appointment', appointment_id=appointment.id) }}">Reschedule</a>
+              <form method="post" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="button button-danger" type="submit">Cancel</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state compact">
+        <h3>No appointments yet</h3>
+        <p>Your booked sessions will appear here.</p>
+      </div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

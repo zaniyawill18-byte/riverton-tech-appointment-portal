@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | Riverton Tech{% endblock %}
+
+{% block content %}
+<!-- This page introduces the portal and collects the student's login details. -->
+<section class="auth-layout">
+  <div class="auth-introduction">
+    <p class="eyebrow">Riverton Tech Student Services</p>
+    <h1>Plan your next advising session.</h1>
+    <p>Sign in to view available times and manage your appointments.</p>
+  </div>
+
+  <div class="card auth-card">
+    <h2>Welcome back</h2>
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required
+             value="{{ request.form.get('email', '') }}">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button class="button button-primary button-full" type="submit">Sign in</button>
+    </form>
+    <p class="form-note">New to the portal? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+  </div>
+</section>
+{% endblock %}

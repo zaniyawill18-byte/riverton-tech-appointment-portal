@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied | Riverton Tech{% endblock %}
+
+{% block content %}
+<section class="card error-page">
+  <p class="eyebrow">Error 403</p>
+  <h1>You do not have access to this page.</h1>
+  <p>Return to the portal to continue managing your appointments.</p>
+  <a class="button button-primary" href="{{ url_for('home') }}">Return home</a>
+</section>
+{% endblock %}

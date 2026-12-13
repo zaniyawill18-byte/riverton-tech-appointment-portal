@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book and manage appointments with Riverton Tech Student Services.">
+  <title>{% block title %}Riverton Tech Student Services{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- I keep the shared header here so every page uses the same navigation. -->
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Riverton Tech Student Services home">
+      <img src="{{ url_for('static', filename='images/image1.png') }}" alt="">
+      <span>Student Services</span>
+    </a>
+
+    {% if current_user %}
+      <div class="account-summary">
+        <span class="avatar" aria-hidden="true">{{ current_user.full_name[0]|upper }}</span>
+        <span class="account-name">{{ current_user.full_name }}</span>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button button-quiet" type="submit">Sign out</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+
+  <main class="page-shell">
+    <!-- Flask puts feedback here after actions like logging in or booking. -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <p class="message message-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

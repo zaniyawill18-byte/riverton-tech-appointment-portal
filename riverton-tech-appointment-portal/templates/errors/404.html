@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | Riverton Tech{% endblock %}
+
+{% block content %}
+<!-- This gives the student a clear way back if a page cannot be found. -->
+<section class="card error-page">
+  <p class="eyebrow">Error 404</p>
+  <h1>We could not find that page.</h1>
+  <p>The link may be outdated, or the appointment may no longer exist.</p>
+  <a class="button button-primary" href="{{ url_for('home') }}">Return home</a>
+</section>
+{% endblock %}
