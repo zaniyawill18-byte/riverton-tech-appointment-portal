@@ -1,6 +1,6 @@
 # Riverton Tech Student Services Portal
 
-This is a student appointment-booking application that I built for my academic capstone. It gives students a simple way to create an account, sign in, and manage academic advising appointments.
+This is a student appointment booking application that I built for my academic capstone. It gives students a simple way to create an account, sign in, and manage academic advising appointments.
 
 My original team was unable to finish the project, so I completed the application independently. This gave me practice working through a full project, connecting a user interface to a database, and troubleshooting features from beginning to end.
 
