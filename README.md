@@ -4,6 +4,12 @@ This is a student appointment booking application that I built for my academic c
 
 My original team was unable to finish the project, so I completed the application independently. This gave me practice working through a full project, connecting a user interface to a database, and troubleshooting features from beginning to end.
 
+## Live demo
+
+[Open the interactive Riverton Tech demo](https://zaniyawill18-byte.github.io/zaniya-williams-dev/riverton-demo/)
+
+The portfolio demo uses sample information and resets when the page is refreshed.
+
 ## Features
 
 - Create an account and sign in
@@ -49,52 +55,43 @@ The three classes in `models.py` describe the information stored by the app:
 
 The appointment table has a unique `slot_id`. This means one time slot can only belong to one appointment.
 
-## Run the project
+## Run the project on Windows
 
-1. Create a virtual environment.
+1. Download or clone this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open the terminal and create a virtual environment:
 
-   ```bash
-   python -m venv .venv
-   ```
+```powershell
+py -m venv .venv
+```
 
-2. Activate it.
+4. Install the required packages with the virtual environment's Python:
 
-   ```bash
-   # Windows
-   .venv\Scripts\activate
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-   # macOS or Linux
-   source .venv/bin/activate
-   ```
+5. Copy `.env.example` to a new file named `.env` and replace the example secret key.
+6. Create the database and add sample appointment times:
 
-3. Install the required packages.
+```powershell
+.\.venv\Scripts\python.exe seed.py
+```
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+7. Start the application:
 
-4. Copy `.env.example` to `.env` and replace the example secret key.
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
 
-5. Add sample appointment times.
+8. Open `http://127.0.0.1:5000` in a browser.
 
-   ```bash
-   python seed.py
-   ```
-
-6. Start the application.
-
-   ```bash
-   python app.py
-   ```
-
-Then open `http://127.0.0.1:5000` in a browser.
-
-## Testing
+## Run the tests
 
 The tests cover the main actions a student can complete, including signing in, booking, rescheduling, canceling, and preventing a duplicate booking.
 
-```bash
-python -m pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## What I learned
